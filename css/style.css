@@ -80,3 +80,11 @@
 #sound-gate .primary{background:#4dff00;color:#000;width:100%}
 #sound-gate .text-btn{text-align:center;align-self:center}
 #sound-gate p{color:#ccc}
+
+/* 0.2.7 — cover-only global mute, compact controls outside the media. */
+.card-actions .cover-sound{min-width:25px;color:#aaa;flex-shrink:0}
+.card-actions .cover-sound svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65}
+.card-actions .cover-sound[aria-pressed=true]{color:#eee}
+.demo-running .cover-sound{display:none}
+.media video{transform:none;filter:none;backdrop-filter:none;image-rendering:auto}
+@media(max-width:360px){.card-actions .cover-sound{min-width:23px}.card-actions .cover-sound svg{width:16px;height:16px}.card-actions{gap:2px}}

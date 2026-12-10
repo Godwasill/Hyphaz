@@ -1,6 +1,6 @@
 # Hyphaz — техническая документация и карта развития
 
-Версия документа: 1.4 · 10.12.2026
+Версия документа: 1.5 · 10.12.2026
 
 Базовая версия исходников: `Hyphaz-MVP-0.1.zip` (32 файла). Документация сверена с `index.html`, `css/style.css`, `js/app.js`, `js/projects.js`, `js/config.js`, `demos/index.html`, README и содержимым архива. Сайт в этом проходе не менялся. Если в репозитории есть более новая версия, она приоритетна. 
 
@@ -340,3 +340,9 @@ Browser → explicit launch → vetted external demo or isolated demo domain
 - PostgreSQL: https://www.postgresql.org/docs/current/
 - 152-ФЗ: https://www.consultant.ru/document/cons_doc_LAW_61801/
 - 259-ФЗ: https://www.consultant.ru/document/cons_doc_LAW_358753/
+
+## Дополнение 0.2.7 — управление звуком и жизненный цикл iframe
+
+`card(p,{detailPage})` скрывает ссылку на собственный detail route. `soundControl`/`updateSoundControls` отражают session-wide `soundMode` и фактический mute активного видео; `toggleCoverSound` синхронизирует все видео и при необходимости повторяет play из пользовательского жеста. `demoVisible` вычисляет видимую область между sticky header и mobile nav; `refreshPlayback` закрывает невидимый inline iframe ленты, кроме native/fallback fullscreen, и продолжает существующий выбор видео. Удаление iframe означает остановку исполнения и потерю его несохранённого состояния. Scroll/resize/observer/fullscreenchange инициируют проверку. При ручном выходе остаётся прежний 200 мс dissolve.
+
+CSS: mute вне медиа, скрыт в `.demo-running`; видео без filter/transform. Пропорции и object-fit:cover сохранены. У авторских MP4 в локальном исходном архиве нет файлов, поэтому резкость исходных записей не проверена. Тестовая обложка orbit-wide имеет 480×360, проверено ffprobe. Для диагностики реального качества нужен исходный MP4 и сравнение его нативного кадра с размером отображения; для чёткого UI предпочтительны достаточное разрешение записи и битрейт, а не CSS sharpening.
