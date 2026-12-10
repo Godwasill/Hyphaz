@@ -1,2 +1,2 @@
-// Static mode uses only this browser. Never put OAuth client secrets here.
-window.HYPHAZ_CONFIG = { apiBase: '', enableExternalEmbeds: false };
+// Static mode: no secrets. Explicit per-project opt-in + exact external origins only.
+window.HYPHAZ_CONFIG = {apiBase:'',externalEmbedOrigins:['https://post-techno.tilda.ws','https://sacred-machine-society.org']};
