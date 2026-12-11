@@ -58,23 +58,19 @@
 .media:fullscreen,.detail .media:fullscreen{width:100%;max-width:none;height:100%;max-height:none;aspect-ratio:auto}
 .media.fallback-full,.detail .media.fallback-full{width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:auto}
 
-/* 0.2.6: one cover plane, procedural loading art and opacity-only dissolve. */
+/* 0.2.9: one cover plane, muted gradient and opacity-only dissolve. */
 .media video,.media picture,.media img{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;border:0;object-fit:cover}
 .media video{background:#222;visibility:hidden;opacity:1;transition:none;z-index:1;image-rendering:auto}
 .media.cover-pending{background:#222222}
-.media.cover-ready picture,.media.cover-ready .hypha-slot,.media.playing picture,.media.playing .hypha-slot{display:none}
+.media.cover-ready picture,.media.cover-ready .cover-gradient,.media.playing picture,.media.playing .cover-gradient{display:none}
 .media.cover-ready video,.media.playing video{visibility:visible}
-.hypha-slot,.hypha-loader{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.hypha-slot{background:#222222;overflow:hidden}
-.hypha-loader{stroke:#A0FF70;stroke-linecap:round;stroke-linejoin:round}
-.hypha-level{stroke-width:1.0;opacity:.85}
-.hypha-0{stroke-width:1.5}.hypha-1{stroke-width:1.25}.hypha-2{stroke-width:1.15}
-.hypha-4{stroke-width:.85}.hypha-5,.hypha-6{stroke-width:.7;opacity:.8;animation:hypha-fill 7s ease-out both}
-.hypha-6{stroke-width:.55;animation-delay:2s;animation-duration:10s}
-@keyframes hypha-fill{from{opacity:0}to{opacity:.8}}
+.cover-gradient{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#202020,#292929,#232323,#202020);background-size:220% 220%;animation:cover-breathe 8s ease-in-out infinite alternate}
+@keyframes cover-breathe{from{background-position:0% 30%}to{background-position:100% 70%}}
+.media.running .cover-gradient,.media.returning .cover-gradient,.media.has-run .cover-gradient{display:none}
+@media(prefers-reduced-motion:reduce){.cover-gradient{animation:none}}
 .inline-demo{opacity:0;transition:opacity 200ms ease-in-out;transform:none;pointer-events:none}
 .inline-demo.demo-visible{opacity:1;pointer-events:auto}
-@media(prefers-reduced-motion:reduce){.hypha-level{animation:none!important}.inline-demo{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.inline-demo{transition:none!important}}
 #sound-gate{background:#111;color:#fff;margin:auto;width:min(92vw,400px);text-align:center;padding:32px;border:0}
 #sound-gate .modal-body h2{margin:0;color:#4dff00}
 #sound-gate .primary{background:#4dff00;color:#000;width:100%}
